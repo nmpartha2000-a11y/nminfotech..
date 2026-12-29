@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NM Infotech, দিনহাটা</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Hind Siliguri','Nirmala UI',system-ui,sans-serif;background:#10214a;color:#eef3ff;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:16px 16px 90px}
+header{text-align:center;padding:36px 12px;perspective:700px}
+h1{font-size:clamp(2.2rem,9vw,4rem);transform:rotateX(14deg);text-shadow:0 1px 0 #7fb2ff,0 3px 0 #4a7fd4,0 5px 0 #2d5299,0 14px 24px #0008}
+header p{color:#ffc58a;font-size:1.1rem}
+input{width:100%;padding:13px 18px;border-radius:30px;border:1px solid #5d86d6;background:#1a2f63;color:#fff;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px;justify-content:center}
+button,.btn{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 14px;text-decoration:none;text-align:center}
+.chips button{background:#22397a;color:#fff}
+.chips button.on{background:#ff9a3d;color:#14100a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.card{background:#1c3470;border:1px solid #4268bd;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 #0a1533,0 16px 24px #0007;transition:transform .12s}
+.icon{font-size:2.6rem;text-align:center;filter:drop-shadow(0 8px 4px #0008)}
+.name{font-weight:700;flex:1}
+.btn{display:block;background:#ff9a3d;color:#14100a;font-weight:700}
+footer{margin-top:36px;text-align:center}
+.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#06270f;font-weight:700;border-radius:30px;padding:13px 20px;box-shadow:0 8px 20px #0008}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>NM Infotech</h1><p>কম্পিউটার ও ল্যাপটপ বিক্রি ও সার্ভিস</p></header>
+<input id="q" placeholder="পণ্য খুঁজুন" aria-label="পণ্য খুঁজুন">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<p id="none" hidden>কোনো পণ্য পাওয়া যায়নি। অন্য নামে খুঁজুন বা ফোন করুন।</p>
+<footer>
+<p>বলরামপুর রোড, ওয়ার্ড নম্বর ১১, দিনহাটা, কোচবিহার, পশ্চিমবঙ্গ</p>
+<p><a class="btn" style="display:inline-block;margin-top:10px" href="tel:+919734414141">ফোন করুন: 9734414141</a></p>
+</footer>
+</div>
+<a class="wa" href="https://wa.me/919734414141">হোয়াটসঅ্যাপ</a>
+<script>
+var items={
+"প্রিন্টার":["🖨️|Canon Pixma G3010","🖨️|Canon Pixma G2010","🎨|প্রিন্টার কালি"],
+"ল্যাপটপ":["💻|HP ল্যাপটপ","💻|Dell ল্যাপটপ","💻|Asus ল্যাপটপ","💻|Apple MacBook"],
+"অ্যাক্সেসরিজ":["⌨️|কিবোর্ড","🖱️|মাউস","🧠|RAM","💾|SSD","🔌|চার্জার","🎒|ল্যাপটপ ব্যাগ"],
+"সার্ভিস":["🛠️|ল্যাপটপ ও ডেস্কটপ মেরামত","🌀|ফ্যান ও ধুলো পরিষ্কার","⚡|RAM/SSD আপগ্রেড"]
+};
+var cat="সব",q=document.getElementById("q"),grid=document.getElementById("grid"),chips=document.getElementById("chips");
+function draw(){
+  grid.innerHTML="";
+  var s=q.value.trim().toLowerCase();
+  Object.keys(items).forEach(function(c){
+    if(cat!=="সব"&&cat!==c)return;
+    items[c].forEach(function(row){
+      var p=row.split("|");
+      if(p[1].toLowerCase().indexOf(s)<0)return;
+      var d=document.createElement("div");
+      d.className="card";
+      d.innerHTML='<div class="icon">'+p[0]+'</div><div class="name">'+p[1]+'</div><a class="btn" href="https://wa.me/919734414141?text='+encodeURIComponent("আমি জানতে চাই: "+p[1])+'">দাম জানুন</a>';
+      d.onpointermove=function(e){
+        var r=d.getBoundingClientRect();
+        d.style.transform="perspective(600px) rotateY("+((e.clientX-r.left)/r.width-.5)*18+"deg) rotateX("+(.5-(e.clientY-r.top)/r.height)*18+"deg)";
+      };
+      d.onpointerleave=function(){d.style.transform=""};
+      grid.appendChild(d);
+    });
+  });
+  document.getElementById("none").hidden=grid.children.length>0;
+}
+["সব"].concat(Object.keys(items)).forEach(function(c){
+  var b=document.createElement("button");
+  b.textContent=c;
+  if(c===cat)b.className="on";
+  b.onclick=function(){
+    cat=c;
+    [].forEach.call(chips.children,function(x){x.className=x===b?"on":""});
+    draw();
+  };
+  chips.appendChild(b);
+});
+q.oninput=draw;
+draw();
+</script>
+</body>
+</html>
